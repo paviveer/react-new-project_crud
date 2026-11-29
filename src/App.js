@@ -1,25 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react'
+import Create from './Create'
+import Read from './Read'
+import Update from './Update'
+import { useState } from 'react'
+import {BrowserRouter,Routes,Route, Link} from "react-router-dom"
+import Pagenotfound from './Pagenotfound'
 
-function App() {
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+     
+      
+      <BrowserRouter>
+      <Link to={"/"}>home</Link>
+      <br />
+      <Link to={"/about"}>about data</Link>
+      <br />
+      <Link to={"/update"}>update</Link>
+      <br />
+
+      <Routes>
+        <Route path="/" element={<Create />} />
+        <Route path='/about' element={<Read />} />
+        <Route path='/update' element={<Update />}/>
+        <Route path='*' element={<Pagenotfound /> }/>
+      </Routes>
+      </BrowserRouter>
+      
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
